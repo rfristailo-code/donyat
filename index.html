@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для моей Дони ❤️</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --soft-pink: #ffccd5;
+            --white: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle, #fff0f3 0%, var(--soft-pink) 100%);
+            overflow: hidden;
+            padding: 20px;
+            touch-action: manipulation;
+        }
+
+        .container {
+            background: var(--white);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            z-index: 10;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: var(--pink);
+            font-size: 26px;
+            margin: 0;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 200px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, var(--pink), #ff85a1);
+            color: white;
+            padding: 18px 40px;
+            font-size: 20px;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+            z-index: 100;
+        }
+
+        #noBtn {
+            background: #adb5bd;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: var(--pink);
+            pointer-events: none;
+            animation: moveHearts 4s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes moveHearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainUI">
+        <div class="img-wrapper">
+            <img id="mainImg" src="i (42).jpeg" alt="❤️">
+        </div>
+        <h1 id="question">Доня, ты будешь моей валентинкой?</h1>
+        <div class="btn-box">
+            <button id="yesBtn">Да</button>
+            <button id="noBtn">Нет</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        
+        let scaleFactor = 1;
+        let pIndex = 0;
+
+        const phrases = [
+            "Доня, ты уверена? 🥺",
+            "Подумай еще раз! ✨",
+            "Миньон очень просит... 💔",
+            "Я буду грустить целый день! 😭",
+            "Ну пожааалуйста! ❤️",
+            "Доня, не вредничай! 😊",
+            "Кнопка 'Нет' больше не работает!",
+            "Точно-точно нет? 🤔",
+            "Я всё равно не сдамся! 🔥",
+            "Просто нажми 'Да'! ✨",
+            "Хватит от меня убегать! 🏃‍♀️",
+            "Почти попалась! 😉",
+            "А если я поцелую? 😘",
+            "Посмотри какой он милый! 👇",
+            "Я буду ждать до завтра! 🧸",
+            "Нажми Да — и я буду счастлив! ✨",
+            "Доня, ну хватит! 😂",
+            "Одна маленькая кнопочка 'Да'...",
+            "Всё равно догоню! ❤️"
+        ];
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 30 + 10 + 'px';
+            h.style.opacity = Math.random();
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+
+        // Постоянный дождь из сердечек
+        setInterval(createHeart, 500);
+
+        function moveAction(e) {
+            if (e) e.preventDefault();
+            
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            scaleFactor += 0.35;
+            yesBtn.style.transform = `scale(${scaleFactor})`;
+
+            question.innerText = phrases[pIndex % phrases.length];
+            pIndex++;
+        }
+
+        noBtn.addEventListener('mouseover', moveAction);
+        noBtn.addEventListener('touchstart', moveAction);
+
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('mainUI').innerHTML = `
+                <div class="img-wrapper">
+                    <img src="i (42).jpeg" style="transform: scale(1.1); transition: 0.5s;">
+                </div>
+                <h1 style="font-size: 32px; color: #ff4d6d;">УРААА! ❤️<br>Доня, я тебя люблю!</h1>
+            `;
+            // Салют из сердечек
+            setInterval(createHeart, 100);
+        });
+    </script>
+</body>
+</html>
